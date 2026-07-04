@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 200 100% 95%;
+
+    --card: 222 40% 10%;
+    --card-foreground: 200 100% 95%;
+
+    --popover: 222 40% 10%;
+    --popover-foreground: 200 100% 95%;
+
+    --primary: 190 100% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 220 40% 15%;
+    --secondary-foreground: 200 100% 90%;
+
+    --muted: 220 30% 14%;
+    --muted-foreground: 210 20% 55%;
+
+    --accent: 280 100% 65%;
+    --accent-foreground: 200 100% 95%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 190 100% 50%;
+
+    --radius: 0.75rem;
+
+    --neon-cyan: 190 100% 50%;
+    --neon-blue: 220 100% 60%;
+    --neon-purple: 280 100% 65%;
+    --neon-green: 150 100% 50%;
+    --neon-red: 0 100% 60%;
+    --neon-yellow: 45 100% 55%;
+
+    --glass-bg: 222 40% 10%;
+    --glass-border: 220 30% 22%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 200 100% 90%;
+    --sidebar-primary: 190 100% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 220 40% 12%;
+    --sidebar-accent-foreground: 200 100% 90%;
+    --sidebar-border: 220 30% 15%;
+    --sidebar-ring: 190 100% 50%;
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-xl border border-glass-border;
+    background: hsla(var(--glass-bg) / 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 15px hsla(var(--neon-cyan) / 0.3),
+                0 0 30px hsla(var(--neon-cyan) / 0.1);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px hsla(var(--neon-cyan) / 0.5),
+                 0 0 20px hsla(var(--neon-cyan) / 0.3);
+  }
+
+  .neon-border {
+    border-color: hsla(var(--neon-cyan) / 0.4);
+    box-shadow: inset 0 0 15px hsla(var(--neon-cyan) / 0.05),
+                0 0 15px hsla(var(--neon-cyan) / 0.1);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-blue)));
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-purple)));
+  }
+
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsla(var(--neon-cyan) / 0.4), transparent);
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Leaflet overrides for dark theme */
+.leaflet-container {
+  background: hsl(222, 47%, 6%) !important;
+  border-radius: 0.75rem;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+
+.leaflet-control-zoom a {
+  background: hsla(222, 40%, 10%, 0.9) !important;
+  color: hsl(190, 100%, 50%) !important;
+  border-color: hsla(220, 30%, 22%, 1) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(222, 47%, 6%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(190, 100%, 50%, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(190, 100%, 50%, 0.5);
+}
